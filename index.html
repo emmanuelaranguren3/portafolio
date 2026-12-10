@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portafolio de Emmanuel Aranguren Rodríguez, aprendiz de Análisis y Desarrollo de Software en el SENA">
+  <meta name="theme-color" content="#1e3c72">
+  <title>Emmanuel Aranguren Rodríguez | Portafolio</title>
+
+  <script>
+    try {
+      var t = localStorage.getItem("tema");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
+      document.documentElement.dataset.tema = t;
+    } catch (e) {}
+  </script>
+
+  <style>
+    :root {
+      --color-principal: #2a5298;
+      --color-oscuro: #1e3c72;
+      --color-acento: #ff9f0a;
+      --color-fondo: #ffffff;
+      --color-fondo-alterno: #f1f4f9;
+      --color-tarjeta: #ffffff;
+      --color-texto: #2b2f3a;
+      --color-texto-suave: #667085;
+      --color-borde: #c9d1de;
+      --color-titulo: #1e3c72;
+      --sombra: 0 5px 18px rgba(0, 0, 0, 0.1);
+      --sombra-fuerte: 0 14px 32px rgba(30, 60, 114, 0.22);
+      --altura-encabezado: 64px;
+    }
+
+    :root[data-tema="oscuro"] {
+      --color-principal: #5b8def;
+      --color-oscuro: #0f1b33;
+      --color-fondo: #0b1220;
+      --color-fondo-alterno: #111a2e;
+      --color-tarjeta: #162038;
+      --color-texto: #e4e9f2;
+      --color-texto-suave: #9aa7bd;
+      --color-borde: #2c3a57;
+      --color-titulo: #ffffff;
+      --sombra: 0 5px 18px rgba(0, 0, 0, 0.45);
+      --sombra-fuerte: 0 14px 32px rgba(0, 0, 0, 0.6);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: var(--altura-encabezado); }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      color: var(--color-texto);
+      background: var(--color-fondo);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    :focus-visible { outline: 3px solid var(--color-acento); outline-offset: 3px; border-radius: 6px; }
+
+    /* Barra de progreso */
+    .progreso { position: fixed; top: 0; left: 0; height: 4px; width: 0; background: var(--color-acento); z-index: 300; }
+
+    /* Encabezado */
+    .encabezado {
+      position: fixed; top: 0; width: 100%; height: var(--altura-encabezado);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 8%; background: var(--color-oscuro); z-index: 100;
+      transition: box-shadow 0.3s, background 0.3s;
+    }
+    .encabezado.con-sombra { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35); }
+    .logo { color: #fff; font-weight: bold; font-size: 1.2rem; text-decoration: none; }
+
+    .menu { display: flex; gap: 6px; }
+    .menu a {
+      position: relative; color: #fff; text-decoration: none; padding: 8px 14px;
+      border-radius: 8px; transition: color 0.2s, background 0.2s;
+    }
+    .menu a:hover { color: var(--color-acento); }
+    .menu a.activo { color: var(--color-acento); background: rgba(255, 255, 255, 0.08); }
+
+    .encabezado-acciones { display: flex; align-items: center; gap: 8px; }
+    .icono-boton {
+      width: 40px; height: 40px; display: grid; place-items: center;
+      background: rgba(255, 255, 255, 0.1); border: none; border-radius: 50%;
+      color: #fff; font-size: 1.2rem; cursor: pointer; transition: background 0.2s, transform 0.2s;
+    }
+    .icono-boton:hover { background: rgba(255, 255, 255, 0.22); transform: rotate(15deg); }
+    .menu-boton { display: none; font-size: 1.5rem; }
+
+    /* Inicio */
+    .inicio {
+      position: relative; overflow: hidden; min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 100px 8% 40px; color: #fff;
+      background: linear-gradient(135deg, var(--color-oscuro), #2a5298);
+    }
+    :root[data-tema="oscuro"] .inicio { background: linear-gradient(135deg, #0b1220, #1c3566); }
+
+    .inicio::before, .inicio::after {
+      content: ""; position: absolute; border-radius: 50%;
+      background: rgba(255, 159, 10, 0.12); animation: flotar 9s ease-in-out infinite; pointer-events: none;
+    }
+    .inicio::before { width: 380px; height: 380px; top: -120px; right: -100px; }
+    .inicio::after { width: 260px; height: 260px; bottom: -80px; left: -60px; animation-delay: -4s; }
+
+    @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(24px); } }
+
+    .inicio > * { position: relative; z-index: 1; animation: subir 0.7s ease both; }
+    .inicio > :nth-child(2) { animation-delay: 0.1s; }
+    .inicio > :nth-child(3) { animation-delay: 0.2s; }
+    .inicio > :nth-child(4) { animation-delay: 0.3s; }
+    .inicio > :nth-child(5) { animation-delay: 0.4s; }
+    .inicio > :nth-child(6) { animation-delay: 0.5s; }
+
+    @keyframes subir { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
+
+    .inicio h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; }
+    .inicio h2 { font-size: 1.2rem; font-weight: 400; margin: 12px 0 20px; opacity: 0.92; }
+    .saludo { font-size: 1.2rem; color: var(--color-acento); }
+    .frase { max-width: 550px; margin: 6px 0 30px; opacity: 0.9; }
+
+    .escribiendo { font-size: 1.3rem; min-height: 2em; }
+    .escribiendo #escribiendo { color: var(--color-acento); font-weight: 700; }
+    .cursor { color: var(--color-acento); animation: parpadeo 0.9s steps(1) infinite; }
+    @keyframes parpadeo { 50% { opacity: 0; } }
+
+    .inicio-botones { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
+    .btn {
+      display: inline-block; padding: 12px 30px; background: var(--color-acento); color: #fff;
+      border: 2px solid var(--color-acento); border-radius: 30px; text-decoration: none;
+      font-weight: bold; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); }
+    .btn-borde { background: transparent; color: #fff; border-color: #fff; }
+    .btn-borde:hover { background: #fff; color: var(--color-oscuro); }
+
+    /* Secciones */
+    .seccion { padding: 80px 8%; }
+    .alterna { background: var(--color-fondo-alterno); }
+
+    .titulo { position: relative; text-align: center; font-size: 2rem; margin-bottom: 50px; color: var(--color-titulo); }
+    .titulo::after {
+      content: ""; display: block; width: 60px; height: 4px; margin: 12px auto 0;
+      border-radius: 4px; background: var(--color-acento);
+    }
+    .texto-centro { text-align: center; margin: -20px 0 25px; }
+
+    /* Sobre mí */
+    .sobre-mi { display: flex; align-items: center; gap: 40px; max-width: 900px; margin: 0 auto; }
+    .sobre-mi img {
+      width: 230px; height: 230px; flex-shrink: 0; object-fit: cover; object-position: top;
+      border-radius: 50%; border: 5px solid var(--color-principal);
+      box-shadow: 0 0 0 8px rgba(255, 159, 10, 0.25); background: var(--color-fondo-alterno);
+    }
+    .sobre-mi p { margin-bottom: 12px; }
+
+    /* Habilidades */
+    .habilidades { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; max-width: 900px; margin: 0 auto; }
+    .habilidades li {
+      padding: 10px 25px; background: var(--color-principal); color: #fff; border-radius: 25px;
+      font-weight: 600; transition: transform 0.2s, background 0.2s; cursor: default;
+    }
+    :root[data-tema="oscuro"] .habilidades li { color: #0b1220; }
+    .habilidades li:hover { transform: translateY(-4px) scale(1.05); background: var(--color-acento); color: #fff; }
+
+    /* Proyectos */
+    .proyectos { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; max-width: 1100px; margin: 0 auto; }
+    .tarjeta {
+      display: flex; flex-direction: column; padding: 25px; background: var(--color-tarjeta);
+      border-radius: 12px; border-top: 4px solid var(--color-principal); box-shadow: var(--sombra);
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+    .tarjeta:hover { transform: translateY(-8px); box-shadow: var(--sombra-fuerte); border-top-color: var(--color-acento); }
+    .tarjeta h3 { color: var(--color-titulo); margin-bottom: 10px; }
+    .tarjeta p { margin-bottom: 18px; flex: 1; }
+
+    .botones { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-pequeno {
+      display: inline-block; padding: 8px 20px; background: var(--color-principal); color: #fff;
+      border: 2px solid var(--color-principal); border-radius: 20px; text-decoration: none;
+      font-size: 0.9rem; font-family: inherit; cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    :root[data-tema="oscuro"] .btn-pequeno { color: #0b1220; }
+    .btn-pequeno:hover { background: var(--color-acento); border-color: var(--color-acento); color: #fff; }
+    .btn-codigo { background: transparent; color: var(--color-principal); }
+    :root[data-tema="oscuro"] .btn-codigo { color: var(--color-principal); background: transparent; }
+    .btn-codigo:hover { background: var(--color-principal); border-color: var(--color-principal); color: #fff; }
+
+    /* Contacto */
+    .contacto { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-bottom: 40px; }
+    .contacto a {
+      display: inline-block; padding: 12px 25px; background: var(--color-tarjeta); color: var(--color-titulo);
+      border-radius: 30px; text-decoration: none; font-weight: 600; box-shadow: var(--sombra);
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .contacto a:hover { background: var(--color-acento); color: #fff; transform: translateY(-3px); }
+
+    .formulario {
+      max-width: 600px; margin: 0 auto; padding: 30px; background: var(--color-tarjeta);
+      border-radius: 14px; box-shadow: var(--sombra);
+    }
+    .formulario h3 { color: var(--color-titulo); margin-bottom: 18px; text-align: center; }
+    .formulario label { display: block; font-weight: 600; margin: 12px 0 5px; }
+    .formulario input, .formulario textarea {
+      width: 100%; padding: 10px 14px; background: var(--color-fondo); color: var(--color-texto);
+      border: 1px solid var(--color-borde); border-radius: 8px; font-family: inherit; font-size: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .formulario input:focus, .formulario textarea:focus {
+      outline: none; border-color: var(--color-principal); box-shadow: 0 0 0 3px rgba(91, 141, 239, 0.3);
+    }
+    .formulario textarea { min-height: 120px; resize: vertical; }
+    .formulario button {
+      width: 100%; margin-top: 20px; padding: 12px; border: none; border-radius: 30px;
+      background: var(--color-acento); color: #fff; font-size: 1rem; font-weight: bold;
+      cursor: pointer; transition: transform 0.2s, opacity 0.2s;
+    }
+    .formulario button:hover { opacity: 0.92; transform: translateY(-2px); }
+    .nota-form { margin-top: 12px; font-size: 0.85rem; text-align: center; color: var(--color-texto-suave); }
+
+    /* Pie */
+    .pie { padding: 20px; text-align: center; color: #fff; background: var(--color-oscuro); }
+
+    /* Botón subir */
+    .subir {
+      position: fixed; right: 22px; bottom: 22px; width: 46px; height: 46px; border: none;
+      border-radius: 50%; background: var(--color-acento); color: #fff; font-size: 1.3rem;
+      font-weight: bold; cursor: pointer; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      opacity: 0; transform: translateY(20px); pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s; z-index: 90;
+    }
+    .subir.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .subir:hover { transform: translateY(-4px); }
+
+    /* Aparecer al hacer scroll */
+    .aparecer { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .aparecer.visible { opacity: 1; transform: none; }
+    .proyectos .aparecer:nth-child(2) { transition-delay: 0.1s; }
+    .proyectos .aparecer:nth-child(3) { transition-delay: 0.2s; }
+    .proyectos .aparecer:nth-child(4) { transition-delay: 0.3s; }
+
+    /* Ventana de proyectos */
+    .modal {
+      position: fixed; inset: 0; z-index: 200; display: flex; justify-content: center; align-items: center;
+      padding: 20px; background: rgba(5, 10, 20, 0.8); backdrop-filter: blur(4px);
+      opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0.25s;
+    }
+    .modal.abierto { opacity: 1; visibility: visible; }
+
+    .modal-caja {
+      width: 100%; max-width: 1100px; height: 100%; max-height: 92vh; display: flex; flex-direction: column;
+      background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+      transform: scale(0.96) translateY(14px); transition: transform 0.25s;
+    }
+    .modal.abierto .modal-caja { transform: none; }
+
+    .modal-barra {
+      display: flex; align-items: center; gap: 15px; flex-wrap: wrap;
+      padding: 12px 18px; background: var(--color-oscuro); color: #fff;
+    }
+    .modal-volver {
+      padding: 7px 18px; border: none; border-radius: 20px; background: var(--color-acento);
+      color: #fff; font-weight: bold; font-family: inherit; cursor: pointer; transition: transform 0.2s;
+    }
+    .modal-volver:hover { transform: translateX(-3px); }
+    .modal-titulo { font-weight: bold; }
+    .modal-ayuda { font-size: 0.85rem; opacity: 0.75; }
+    .modal-ayuda kbd {
+      padding: 1px 7px; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 5px;
+      font-family: inherit; background: rgba(255, 255, 255, 0.1);
+    }
+    .modal-acciones { margin-left: auto; }
+    .modal-acciones a { color: #fff; font-size: 0.9rem; }
+
+    .modal-cuerpo { position: relative; flex: 1; background: #fff; }
+    #modalMarco { position: absolute; inset: 0; width: 100%; height: 100%; border: none; background: #fff; }
+
+    .cargando {
+      position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; gap: 14px; background: #fff; color: #444;
+      transition: opacity 0.3s, visibility 0.3s;
+    }
+    .cargando.oculto { opacity: 0; visibility: hidden; }
+    .rueda {
+      width: 44px; height: 44px; border: 5px solid #dde3ee; border-top-color: var(--color-acento);
+      border-radius: 50%; animation: girar 0.8s linear infinite;
+    }
+    @keyframes girar { to { transform: rotate(360deg); } }
+
+    /* Celulares y tablets */
+    @media (max-width: 768px) {
+      .encabezado { padding: 0 5%; }
+      .menu-boton { display: grid; }
+      .menu {
+        position: absolute; top: 100%; left: 0; width: 100%; flex-direction: column; gap: 0;
+        background: var(--color-oscuro); max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
+      }
+      .menu.abierto { max-height: 340px; box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3); }
+      .menu a { padding: 15px 5%; border-radius: 0; }
+
+      .seccion { padding: 60px 6%; }
+      .sobre-mi { flex-direction: column; text-align: center; }
+      .modal { padding: 0; }
+      .modal-caja { max-height: 100%; border-radius: 0; }
+      .modal-ayuda { display: none; }
+      .modal-acciones { margin-left: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .aparecer { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="progreso" id="progreso" aria-hidden="true"></div>
+
+  <!-- ===== ENCABEZADO Y MENÚ ===== -->
+  <header class="encabezado" id="encabezado">
+    <a href="#inicio" class="logo">Emmanuel Aranguren</a>
+
+    <nav class="menu" id="menu" aria-label="Menú principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="encabezado-acciones">
+      <button class="icono-boton" id="temaBoton" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar tema (T)">🌙</button>
+      <button class="icono-boton menu-boton" id="menuBoton" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== INICIO ===== -->
+    <section id="inicio" class="inicio">
+      <p class="saludo">Hola, soy</p>
+      <h1>Emmanuel Aranguren Rodríguez</h1>
+      <h2>Aprendiz de Análisis y Desarrollo de Software (ADSO) · SENA</h2>
+      <p class="escribiendo" aria-live="off">Me gusta crear <span id="escribiendo"></span><span class="cursor" aria-hidden="true">|</span></p>
+      <p class="frase">Transformo ideas en soluciones web funcionales, limpias y fáciles de usar.</p>
+      <div class="inicio-botones">
+        <a href="#proyectos" class="btn">Ver mis proyectos</a>
+        <a href="#contacto" class="btn btn-borde">Contáctame</a>
+      </div>
+    </section>
+
+    <!-- ===== SOBRE MÍ ===== -->
+    <section id="sobre-mi" class="seccion">
+      <h2 class="titulo">Sobre mí</h2>
+      <div class="sobre-mi aparecer">
+        <img src="foto.jpg" alt="Foto de Emmanuel Aranguren Rodríguez">
+        <div>
+          <p>Soy Emmanuel, aprendiz de Análisis y Desarrollo de Software en el SENA. Me apasiona la tecnología y disfruto convertir problemas en aplicaciones que funcionan.</p>
+          <p>Trabajo con HTML, CSS, JavaScript y Git, y soy una persona responsable, disciplinada y con ganas de aprender cada día. Estoy buscando oportunidades para crecer, aportar y seguir construyendo proyectos que marquen la diferencia.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HABILIDADES ===== -->
+    <section id="habilidades" class="seccion alterna">
+      <h2 class="titulo">Habilidades</h2>
+      <ul class="habilidades aparecer">
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript</li>
+        <li>Git</li>
+        <li>GitHub</li>
+        <li>Lógica de programación</li>
+        <li>Trabajo en equipo</li>
+      </ul>
+    </section>
+
+    <!-- ===== PROYECTOS ===== -->
+    <section id="proyectos" class="seccion">
+      <h2 class="titulo">Proyectos</h2>
+      <div class="proyectos">
+
+        <article class="tarjeta aparecer">
+          <h3>Mi primera página web</h3>
+          <p>Mi primer proyecto web, hecho con HTML, CSS y JavaScript.</p>
+          <div class="botones">
+            <button class="btn-pequeno btn-demo" data-url="https://emmanuelaranguren3.github.io/Cristiano-Ronaldo-dos-santos/" data-titulo="Mi primera página web">Ver demo</button>
+            <a href="https://github.com/emmanuelaranguren3/Cristiano-Ronaldo-dos-santos" target="_blank" rel="noopener" class="btn-pequeno btn-codigo">Código</a>
+          </div>
+        </article>
+
+        <article class="tarjeta aparecer">
+          <h3>Trabajo de HTML básico (SENA)</h3>
+          <p>Trabajo de formación en el SENA donde practiqué la estructura y las etiquetas básicas de HTML.</p>
+          <div class="botones">
+            <button class="btn-pequeno btn-demo" data-url="https://emmanuelaranguren3.github.io/Emmanuel-A/" data-titulo="Trabajo de HTML básico (SENA)">Ver demo</button>
+            <a href="https://github.com/emmanuelaranguren3/Emmanuel-A" target="_blank" rel="noopener" class="btn-pequeno btn-codigo">Código</a>
+          </div>
+        </article>
+
+        <article class="tarjeta aparecer">
+          <h3>Calculadora sencilla</h3>
+          <p>Calculadora con operaciones básicas, manejo de errores y soporte de teclado.</p>
+          <div class="botones">
+            <button class="btn-pequeno btn-demo" data-url="https://emmanuelaranguren3.github.io/calculadora-sencilla/" data-titulo="Calculadora sencilla">Ver demo</button>
+            <a href="https://github.com/emmanuelaranguren3/calculadora-sencilla" target="_blank" rel="noopener" class="btn-pequeno btn-codigo">Código</a>
+          </div>
+        </article>
+
+        <article class="tarjeta aparecer">
+          <h3>Calculadora avanzada (Suite Lógica)</h3>
+          <p>Suite de retos y ejercicios matemáticos con lógica de programación en JavaScript.</p>
+          <div class="botones">
+            <button class="btn-pequeno btn-demo" data-url="https://emmanuelaranguren3.github.io/suite-logica/" data-titulo="Calculadora avanzada (Suite Lógica)">Ver demo</button>
+            <a href="https://github.com/emmanuelaranguren3/suite-logica" target="_blank" rel="noopener" class="btn-pequeno btn-codigo">Código</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== CONTACTO ===== -->
+    <section id="contacto" class="seccion alterna">
+      <h2 class="titulo">Contacto</h2>
+      <p class="texto-centro">¿Tienes un proyecto o una oportunidad? ¡Hablemos!</p>
+
+      <ul class="contacto">
+        <li><a id="enlaceCorreo" href="mailto:emmanuelaranguren3@gmail.com?subject=Quiero%20contactarte%20desde%20tu%20portafolio&body=Hola%20Emmanuel%2C%0A%0AVi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20hablar%20contigo%20sobre%20...%0A%0AQuedo%20atento(a).%0A%0ASaludos.">✉️ emmanuelaranguren3@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/emmanuel-aranguren-1a4375416/" target="_blank" rel="noopener">💼 LinkedIn</a></li>
+        <li><a href="https://github.com/emmanuelaranguren3" target="_blank" rel="noopener">🐙 GitHub</a></li>
+      </ul>
+
+      <form class="formulario aparecer" id="formContacto">
+        <h3>Escríbeme un mensaje</h3>
+
+        <label for="nombre">Tu nombre</label>
+        <input type="text" id="nombre" placeholder="Ej: María Pérez" required>
+
+        <label for="asunto">Asunto</label>
+        <input type="text" id="asunto" placeholder="Ej: Oportunidad de práctica" required>
+
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" placeholder="Cuéntame en qué te puedo ayudar..." required></textarea>
+
+        <button type="submit">Enviar por Gmail ✉️</button>
+        <p class="nota-form">Se abrirá Gmail con el correo ya redactado para que solo pulses "Enviar".</p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===== PIE DE PÁGINA ===== -->
+  <footer class="pie">
+    <p>© <span id="anio"></span> Emmanuel Aranguren Rodríguez. Todos los derechos reservados.</p>
+  </footer>
+
+  <button class="subir" id="subir" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+  <!-- ===== VENTANA PARA VER PROYECTOS ===== -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo" aria-hidden="true">
+    <div class="modal-caja">
+      <div class="modal-barra">
+        <button class="modal-volver" id="modalCerrar" aria-label="Volver al portafolio">← Volver</button>
+        <span id="modalTitulo" class="modal-titulo">Proyecto</span>
+        <span class="modal-ayuda">Presiona <kbd>Esc</kbd> para volver</span>
+        <div class="modal-acciones">
+          <a id="modalNuevaPestana" href="#" target="_blank" rel="noopener">Abrir en pestaña nueva ↗</a>
+        </div>
+      </div>
+      <div class="modal-cuerpo">
+        <div class="cargando" id="cargando" aria-live="polite">
+          <div class="rueda"></div>
+          <p>Cargando proyecto…</p>
+        </div>
+        <iframe id="modalMarco" title="Vista del proyecto"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // 1. Menú hamburguesa
+    const menuBoton = document.getElementById("menuBoton");
+    const menu = document.getElementById("menu");
+
+    function alternarMenu(abrir) {
+      const estado = typeof abrir === "boolean" ? abrir : !menu.classList.contains("abierto");
+      menu.classList.toggle("abierto", estado);
+      menuBoton.setAttribute("aria-expanded", String(estado));
+      menuBoton.textContent = estado ? "✕" : "☰";
+    }
+
+    menuBoton.addEventListener("click", () => alternarMenu());
+    menu.querySelectorAll("a").forEach((enlace) => {
+      enlace.addEventListener("click", () => alternarMenu(false));
+    });
+
+    // 2. Tema claro / oscuro
+    const temaBoton = document.getElementById("temaBoton");
+
+    function aplicarTema(tema) {
+      document.documentElement.dataset.tema = tema;
+      temaBoton.textContent = tema === "oscuro" ? "☀️" : "🌙";
+      try { localStorage.setItem("tema", tema); } catch (e) {}
+    }
+
+    function alternarTema() {
+      aplicarTema(document.documentElement.dataset.tema === "oscuro" ? "claro" : "oscuro");
+    }
+
+    aplicarTema(document.documentElement.dataset.tema || "claro");
+    temaBoton.addEventListener("click", alternarTema);
+
+    // 3. Año automático
+    document.getElementById("anio").textContent = new Date().getFullYear();
+
+    // 4. Efecto de escritura
+    const textoEscribiendo = document.getElementById("escribiendo");
+    const frases = [
+      "páginas web",
+      "calculadoras con lógica",
+      "proyectos con HTML, CSS y JS",
+      "soluciones que funcionan",
+    ];
+
+    if (reducirMovimiento) {
+      textoEscribiendo.textContent = frases[0];
+    } else {
+      let fraseActual = 0;
+      let letra = 0;
+      let borrando = false;
+
+      function escribir() {
+        const frase = frases[fraseActual];
+        letra += borrando ? -1 : 1;
+        textoEscribiendo.textContent = frase.slice(0, letra);
+
+        let espera = borrando ? 40 : 85;
+        if (!borrando && letra === frase.length) {
+          borrando = true;
+          espera = 1600;
+        } else if (borrando && letra === 0) {
+          borrando = false;
+          fraseActual = (fraseActual + 1) % frases.length;
+          espera = 350;
+        }
+        setTimeout(escribir, espera);
+      }
+      escribir();
+    }
+
+    // 5. Scroll: progreso, sombra y botón subir
+    const progreso = document.getElementById("progreso");
+    const encabezado = document.getElementById("encabezado");
+    const botonSubir = document.getElementById("subir");
+    let esperandoFrame = false;
+
+    function alHacerScroll() {
+      const scroll = window.scrollY;
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      progreso.style.width = (total > 0 ? (scroll / total) * 100 : 0) + "%";
+      encabezado.classList.toggle("con-sombra", scroll > 10);
+      botonSubir.classList.toggle("visible", scroll > 500);
+      esperandoFrame = false;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!esperandoFrame) {
+        esperandoFrame = true;
+        requestAnimationFrame(alHacerScroll);
+      }
+    }, { passive: true });
+    alHacerScroll();
+
+    botonSubir.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: reducirMovimiento ? "auto" : "smooth" });
+    });
+
+    // 6. Resaltar sección activa en el menú
+    const enlacesMenu = menu.querySelectorAll("a");
+    const secciones = document.querySelectorAll("main section[id]");
+
+    if ("IntersectionObserver" in window) {
+      const observadorSecciones = new IntersectionObserver((entradas) => {
+        entradas.forEach((entrada) => {
+          if (entrada.isIntersecting) {
+            enlacesMenu.forEach((a) => {
+              a.classList.toggle("activo", a.getAttribute("href") === "#" + entrada.target.id);
+            });
+          }
+        });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+
+      secciones.forEach((s) => observadorSecciones.observe(s));
+    }
+
+    // 7. Elementos que aparecen al hacer scroll
+    const apariciones = document.querySelectorAll(".aparecer");
+
+    if ("IntersectionObserver" in window && !reducirMovimiento) {
+      const observadorAparecer = new IntersectionObserver((entradas, obs) => {
+        entradas.forEach((entrada) => {
+          if (entrada.isIntersecting) {
+            entrada.target.classList.add("visible");
+            obs.unobserve(entrada.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      apariciones.forEach((el) => observadorAparecer.observe(el));
+    } else {
+      apariciones.forEach((el) => el.classList.add("visible"));
+    }
+
+    // 8. Ver proyectos dentro del portafolio (Esc, Volver, clic afuera, botón Atrás)
+    const modal = document.getElementById("modal");
+    const modalMarco = document.getElementById("modalMarco");
+    const modalTitulo = document.getElementById("modalTitulo");
+    const modalNuevaPestana = document.getElementById("modalNuevaPestana");
+    const modalCerrar = document.getElementById("modalCerrar");
+    const cargando = document.getElementById("cargando");
+
+    let modalAbierto = false;
+    let elementoPrevio = null;
+    let temporizadorCarga = null;
+
+    function abrirModal(url, titulo) {
+      if (modalAbierto) return;
+      modalAbierto = true;
+      elementoPrevio = document.activeElement;
+
+      modalTitulo.textContent = titulo;
+      modalNuevaPestana.href = url;
+      cargando.classList.remove("oculto");
+
+      modal.classList.add("abierto");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+
+      history.pushState({ modal: true }, "", "#ver-proyecto");
+      modalMarco.contentWindow.location.replace(url);
+
+      clearTimeout(temporizadorCarga);
+      temporizadorCarga = setTimeout(() => cargando.classList.add("oculto"), 8000);
+
+      modalCerrar.focus();
+    }
+
+    function cerrarVisual() {
+      if (!modalAbierto) return;
+      modalAbierto = false;
+      clearTimeout(temporizadorCarga);
+
+      modal.classList.remove("abierto");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      modalMarco.contentWindow.location.replace("about:blank");
+
+      if (elementoPrevio && elementoPrevio.focus) elementoPrevio.focus();
+    }
+
+    function cerrarModal() {
+      if (!modalAbierto) return;
+      if (history.state && history.state.modal) {
+        history.back();
+      } else {
+        cerrarVisual();
+      }
+    }
+
+    window.addEventListener("popstate", () => {
+      if (modalAbierto) cerrarVisual();
+    });
+
+    document.querySelectorAll(".btn-demo").forEach((boton) => {
+      boton.addEventListener("click", () => abrirModal(boton.dataset.url, boton.dataset.titulo));
+    });
+
+    modalCerrar.addEventListener("click", cerrarModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) cerrarModal();
+    });
+
+    modalMarco.addEventListener("load", () => {
+      if (!modalAbierto) return;
+      clearTimeout(temporizadorCarga);
+      cargando.classList.add("oculto");
+
+      try {
+        modalMarco.contentWindow.document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") cerrarModal();
+        });
+      } catch (error) {}
+    });
+
+    // 9. Atajos de teclado
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (modalAbierto) cerrarModal();
+        else if (menu.classList.contains("abierto")) alternarMenu(false);
+        return;
+      }
+
+      const escribiendoEnCampo = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+      if ((e.key === "t" || e.key === "T") && !e.ctrlKey && !e.metaKey && !e.altKey &&
+          !escribiendoEnCampo && !modalAbierto) {
+        alternarTema();
+      }
+    });
+
+    // 10. Formulario de contacto: abre Gmail con el correo redactado
+    document.getElementById("formContacto").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const asunto = document.getElementById("asunto").value.trim();
+      const mensaje = document.getElementById("mensaje").value.trim();
+
+      const cuerpo = "Hola Emmanuel,\n\n" + mensaje + "\n\nAtentamente,\n" + nombre;
+
+      const url =
+        "https://mail.google.com/mail/?view=cm&fs=1" +
+        "&to=emmanuelaranguren3@gmail.com" +
+        "&su=" + encodeURIComponent(asunto) +
+        "&body=" + encodeURIComponent(cuerpo);
+
+      window.open(url, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
